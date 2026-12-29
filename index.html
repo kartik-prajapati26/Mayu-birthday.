@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>A little surprise for Mayu 💗</title>
+<style>
+:root{--rose:#bd6684;--rose2:#e89ab1;--ink:#624653;--paper:#fffaf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 20% 10%,#fff 0,#fff4f5 38%,#fce8ef 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+.wrap{max-width:780px;margin:auto;padding:22px 18px 60px}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#b77a90}
+h1{font-size:clamp(54px,13vw,94px);font-weight:normal;line-height:.95;color:var(--rose);margin:18px 0 12px}
+.subtitle{font:15px/1.8 Arial,sans-serif;max-width:430px;color:#8a6c78}
+.flowerline{font-size:32px;letter-spacing:8px;margin:12px}
+button{border:0;border-radius:30px;padding:14px 25px;background:linear-gradient(120deg,#b95f80,#df8ba5);color:white;font:14px Arial,sans-serif;letter-spacing:.3px;cursor:pointer;box-shadow:0 9px 25px #b65f7c38;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 28px #b65f7c55}
+.envelope{width:112px;height:78px;border-radius:8px;background:#f5cbd7;position:relative;margin:26px auto 4px;box-shadow:0 10px 24px #a95d7725;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#e9a9bd;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0}
+.envelope:after{content:"💌";position:absolute;font-size:29px;left:41px;top:26px}
+.hidden{display:none!important}
+#surprise{padding-top:12px}
+.card{background:#ffffffc9;border:1px solid #fff;border-radius:25px;padding:27px 24px;margin:18px 0;box-shadow:0 14px 38px #a85c7520;backdrop-filter:blur(9px);opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.card.show{opacity:1;transform:translateY(0)}
+.note{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#bd8195;margin-bottom:12px}
+.card h2{font-size:clamp(25px,6vw,34px);font-weight:normal;color:var(--rose);margin:0 0 13px}
+.card p{font-size:17px;line-height:1.85;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{background:#fff7f7;border:1px solid #f7dce5;border-radius:19px;padding:20px 14px;text-align:center}
+.tile span{font-size:29px;display:block;margin-bottom:9px}
+.tile p{font:14px/1.7 Arial,sans-serif}
+.bigwish{text-align:center}
+.bigwish .quote{font-size:21px;line-height:1.7;color:#966276;font-style:italic}
+.footer{text-align:center;padding:35px 8px 10px;color:#9b7482;font:12px/1.9 Arial,sans-serif}
+.petal{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards;filter:drop-shadow(0 2px 2px #a55b6a22)}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(700deg);opacity:.15}}
+.twinkle{position:fixed;pointer-events:none;z-index:0;animation:twinkle 3s ease-in-out infinite alternate;color:#d99ab0}
+@keyframes twinkle{from{opacity:.2;transform:scale(.8)}to{opacity:.8;transform:scale(1.2)}}
+.hero>*{position:relative;z-index:1}
+.confetti{position:fixed;top:-20px;z-index:100;pointer-events:none;animation:fall linear forwards}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:23px 19px}.card p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="twinkle" style="left:8%;top:17%">✧</div><div class="twinkle" style="right:9%;top:29%;animation-delay:1s">✦</div><div class="twinkle" style="left:14%;top:73%;animation-delay:2s">✧</div>
+<main class="wrap">
+<section class="hero" id="top">
+ <div class="kicker">A little page made just for you</div>
+ <div class="flowerline">🌷 ✧ 🌸 ✧ 🌷</div>
+ <h1>Hey, Mayu!</h1>
+ <p class="subtitle">A new year is beginning… and someone deserves a little extra celebration today.</p>
+ <div class="envelope" aria-hidden="true"></div>
+ <button id="openBtn">Open your surprise 💌</button>
+ <p style="font:11px Arial,sans-serif;color:#ad8494;margin-top:13px">A tiny surprise, with lots of good wishes</p>
+</section>
+
+<section id="surprise" class="hidden">
+ <div class="card">
+  <div class="note">01 · Today is all about you</div>
+  <h2>Happy Birthday, Mayuuu! 🎂</h2>
+  <p>Wishing you a day full of smiles, laughter and lovely little moments. May this new year of your life bring you peace, confidence, exciting opportunities and everything you are quietly hoping for. 💗</p>
+ </div>
+ <div class="card">
+  <div class="note">02 · Four little wishes</div>
+  <h2>For your year ahead…</h2>
+  <div class="grid">
+   <div class="tile"><span>🌸</span><p>May you always find reasons to smile, even on ordinary days.</p></div>
+   <div class="tile"><span>✨</span><p>May your dreams turn into plans, and your plans into reality.</p></div>
+   <div class="tile"><span>🦋</span><p>May you keep growing, learning and becoming more yourself.</p></div>
+   <div class="tile"><span>☀️</span><p>May the people around you bring kindness, respect and good energy.</p></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="note">03 · A little personal note</div>
+  <h2>Something I wanted to say…</h2>
+  <p>Humari baat hue abhi zyada waqt nahi hua, lekin kuch log kam waqt mein bhi apni ek achhi si jagah bana lete hain. Tum bhi unhi mein se ek ho. I hope humari ye achhi si bonding aur understanding aage bhi bani rahe. Hamesha khush rehna, apni smile kabhi mat khona, aur khud par bharosa rakhna. ❤️</p>
+ </div>
+ <div class="card bigwish">
+  <div class="note">04 · One last thing</div>
+  <div style="font-size:34px;margin:4px">💐</div>
+  <h2>Keep shining, Mayu!</h2>
+  <p class="quote">“May this year be gentle with you and full of moments that make you genuinely happy.”</p>
+  <button id="celebrateBtn">A little more celebration 🎉</button>
+  <p id="party" style="margin-top:15px;font-size:25px;min-height:38px"></p>
+ </div>
+</section>
+<div class="footer">Made with warm wishes · For Mayu 💗<br>1 January</div>
+</main>
+<script>
+const openBtn=document.getElementById('openBtn');
+function shower(count=65){
+ const flowers=['🌸','🌷','🌼','💗','✿','❀'];
+ for(let i=0;i<count;i++){
+  const p=document.createElement('span');p.className='petal';p.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  p.style.left=Math.random()*100+'vw';p.style.fontSize=(13+Math.random()*17)+'px';
+  p.style.setProperty('--drift',(Math.random()*220-110)+'px');
+  p.style.animationDuration=(3.5+Math.random()*4)+'s';p.style.animationDelay=(Math.random()*1.8)+'s';
+  document.body.appendChild(p);setTimeout(()=>p.remove(),8500);
+ }
+}
+openBtn.addEventListener('click',()=>{
+ shower(85);
+ document.getElementById('surprise').classList.remove('hidden');
+ openBtn.textContent='Surprise opened 💗';openBtn.disabled=true;openBtn.style.opacity='.7';
+ setTimeout(()=>{document.querySelectorAll('.card').forEach((c,i)=>setTimeout(()=>c.classList.add('show'),i*260));},350);
+ setTimeout(()=>document.getElementById('surprise').scrollIntoView({behavior:'smooth'}),450);
+});
+document.getElementById('celebrateBtn').addEventListener('click',()=>{
+ shower(55);document.getElementById('party').textContent='🎉 🎊 🌸 💗 ✨ 🥳 🌷';
+});
+</script>
+</body>
+</html>
